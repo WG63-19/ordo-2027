@@ -1,4 +1,4 @@
-var CACHE_NAME = "ordo-sj-egypte-2027-v1";
+var CACHE_NAME = "ordo-sj-egypte-2027-v2";
 var FILES_TO_CACHE = [
   "./",
   "./index.html",
