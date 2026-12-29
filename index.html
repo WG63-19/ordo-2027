@@ -1038,7 +1038,23 @@ function saveAsHtmlFile() {
   a.download = "ordo-liturgique-sj-zapisany.html";
   a.click();
   setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
-}try {
+}
+function selectToday() {
+  for (var mIdx = 0; mIdx < calendarDB.length; mIdx++) {
+    var m = calendarDB[mIdx];
+    for (var dIdx = 0; dIdx < m.days.length; dIdx++) {
+      if (isTodayDate(m.year, m.label, m.days[dIdx].day)) {
+        currentMonthIdx = mIdx;
+        selectedDayNum = m.days[dIdx].day;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+try {
+  selectToday();
   render();
 } catch (err) {
   alert("Błąd uruchamiania: " + err.message);
